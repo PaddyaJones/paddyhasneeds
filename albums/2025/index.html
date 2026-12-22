@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/">
-<title>Albums of 2025 · Paddy Has Needs</title>
-<meta name="description" content="Paddy's favourite albums of 2025: number one is Boys These Days by Sports Team. 17 albums ranked with reviews and videos, plus his 2025 Spotify playlist.">
+<title>Best Albums of 2025: Top 17 · Paddy Has Needs</title>
+<meta name="description" content="Paddy's best albums of 2025. Number one: Boys These Days by Sports Team. Top 17 ranked, with reviews and videos, plus the 2025 Spotify playlist.">
 <link rel="canonical" href="https://paddyjones.com/albums/2025/">
 <meta name="theme-color" content="#1A1426">
 <meta name="color-scheme" content="dark">
@@ -13,16 +13,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paddy Has Needs">
-<meta property="og:title" content="Albums of 2025 · Paddy Has Needs">
-<meta property="og:description" content="Paddy's favourite albums of 2025: number one is Boys These Days by Sports Team. 17 albums ranked with reviews and videos, plus his 2025 Spotify playlist.">
+<meta property="og:title" content="Best Albums of 2025: Top 17 · Paddy Has Needs">
+<meta property="og:description" content="Paddy's best albums of 2025. Number one: Boys These Days by Sports Team. Top 17 ranked, with reviews and videos, plus the 2025 Spotify playlist.">
 <meta property="og:url" content="https://paddyjones.com/albums/2025/">
-<meta property="og:image" content="https://paddyjones.com/og.jpg">
+<meta property="og:image" content="https://paddyjones.com/og/albums-2025.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The War On Drugs on stage, photographed by Paddy">
+<meta property="og:image:alt" content="Boys These Days by Sports Team, album cover">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Albums of 2025 · Paddy Has Needs">
-<meta name="twitter:description" content="Paddy's favourite albums of 2025: number one is Boys These Days by Sports Team. 17 albums ranked with reviews and videos, plus his 2025 Spotify playlist.">
-<meta name="twitter:image" content="https://paddyjones.com/og.jpg">
+<meta name="twitter:title" content="Best Albums of 2025: Top 17 · Paddy Has Needs">
+<meta name="twitter:description" content="Paddy's best albums of 2025. Number one: Boys These Days by Sports Team. Top 17 ranked, with reviews and videos, plus the 2025 Spotify playlist.">
+<meta name="twitter:image" content="https://paddyjones.com/og/albums-2025.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://paddyjones.com/#site", "url": "https://paddyjones.com/", "name": "Paddy Has Needs", "description": "Every gig Paddy has been to since 2007 (399 and counting), photos from the pit, his albums of the year since 2010 and a Spotify playlist for every year.", "inLanguage": "en", "author": {"@id": "https://paddyjones.com/#paddy"}}, {"@type": "Person", "@id": "https://paddyjones.com/#paddy", "name": "Paddy Jones", "url": "https://paddyjones.com/"}]}</script>
 
 
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
 <style>
 /* Layout: one site, three rooms. Sticky ticket-strip nav; Gig Log (stub header, stats, boards, table),
-   Albums of the Year (year rail, sleeve + ranked list), Artists (index + one page per artist/event:
+   Albums of the Year (landing page + one page per year: sleeve + ranked list), Artists (index + one page per artist/event:
    tags, AOTY entries, then every gig as its own stub card with Instagram photos, video and captions). */
 :root {
   /* Layout: full-bleed photo hero, sideways photo strip, then stats, lists and covers on a 1200px column.
@@ -221,10 +221,10 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 6px; border-
 /* ===== Albums ===== */
 .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-data); font-size: .8rem; color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 500; }
-.rail { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.rail { display: flex; flex-wrap: wrap; gap: 6px; }
 .rail a { flex: 0 0 auto; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; padding: 6px 12px 4px; border: 1px solid var(--rule); background: var(--paper); color: var(--muted); border-radius: 4px; text-decoration: none; }
 .rail a:hover { color: var(--ink); border-color: var(--muted); }
-.rail a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rail a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .year { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: start; }
 @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); } }
 .lead { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); }
@@ -233,6 +233,7 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 6px; border-
 .cover .art { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 6px; }
 .cover img { width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 12px 30px -16px rgba(0,0,0,.45); background: var(--rule); }
 .cover .yr { font-family: var(--font-data); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.cover h2.t { letter-spacing: 0; }
 .cover .t { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; line-height: .92; font-size: clamp(1.8rem, 5vw, 2.4rem); text-wrap: balance; overflow-wrap: anywhere; }
 .cover .a { font-weight: 600; }
 .lead .why { font-style: italic; color: var(--muted); font-size: .95rem; }
@@ -244,7 +245,8 @@ ol.list li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0
 li.top .rk { color: var(--gold); }
 .al { display: grid; gap: 4px; min-width: 0; }
 .al .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.al .ttl { font-weight: 600; font-size: 1.02rem; }
+.al .ttl { font-family: var(--font-body); font-weight: 600; font-size: 1.02rem; letter-spacing: 0; line-height: 1.5; }
+h2.more { font-weight: 400; letter-spacing: 0; line-height: 1.5; }
 .al .art { color: var(--muted); }
 .wr { display: grid; gap: 8px; margin-top: 2px; }
 .wr p { font-size: .92rem; color: var(--muted); max-width: 68ch; }
@@ -266,10 +268,37 @@ li.top .wr p { color: var(--ink); }
 .vid:hover .vt b { text-decoration: underline; }
 .vid .vt b { font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 460px) { .vid { grid-template-columns: 120px minmax(0, 1fr); } }
+.yhead { display: grid; gap: 12px; }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px 32px; align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 24px; }
+.now .nowt { display: grid; gap: 12px; justify-items: start; }
+.now h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.now iframe { display: block; width: 1px; min-width: 100%; max-width: 100%; border: 0; border-radius: 12px; }
+.btn2 { display: inline-block; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 999px; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+.pick { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pick:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.pick .cv { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 4px; align-items: start; }
+.pick .cv img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 3px; background: var(--rule); }
+.pick .pt { display: grid; gap: 8px; min-width: 0; }
+.pick .yr { font-family: var(--font-data); font-size: .75rem; color: var(--gold); }
+.pick h3 { overflow-wrap: anywhere; }
+.pick:first-child h3 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: .95; }
+.pick blockquote { margin: 0; color: var(--muted); max-width: 60ch; }
+.pick:first-child blockquote { font-size: 1.1rem; }
+.pick .go { font-weight: 600; min-height: 24px; }
+.pn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.pn a { display: grid; gap: 4px; color: inherit; text-decoration: none; min-width: 0; }
+.pn a:hover b, .pn a:focus-visible b { text-decoration: underline; }
+.pn b { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; letter-spacing: -.03em; line-height: 1.1; }
+.pn span { color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.pn .nx { text-align: right; grid-column: 2; }
+@media (max-width: 860px) { .picks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .now { grid-template-columns: minmax(0, 1fr); padding: 18px; } }
+@media (max-width: 600px) { .pick, .pick:first-child { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; } .pick:first-child { grid-template-columns: minmax(0, 1fr); } }
 .more { font-family: var(--font-data); font-size: .76rem; color: var(--muted); padding-top: 10px; }
 .all { display: grid; gap: 18px; }
 .ones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-.one { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+.one { display: grid; gap: 6px; align-content: start; text-decoration: none; color: inherit; }
 .one .mini { aspect-ratio: 1; max-width: 100%; border-radius: 2px; position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); background: var(--rule); }
 .one .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .one .mini span { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; line-height: 1; padding: 5px 7px 3px; }
@@ -348,7 +377,7 @@ li.top .wr p { color: var(--ink); }
 .lb button:hover { border-color: #e7ebf1; }
 @media (prefers-reduced-motion: no-preference) { .view { animation: rise .2s ease-out; } @keyframes rise { from { transform: translateY(4px); } to { transform: none; } } }
 </style>
-</head>
+<script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://paddyjones.com/albums/2025/","url":"https://paddyjones.com/albums/2025/","name":"Albums of the Year 2025","description":"Paddy's best albums of 2025. Number one: Boys These Days by Sports Team. Top 17 ranked, with reviews and videos, plus the 2025 Spotify playlist.","inLanguage":"en","image":"https://paddyjones.com/og/albums-2025.jpg","isPartOf":{"@id":"https://paddyjones.com/#site"},"author":{"@type":"Person","@id":"https://paddyjones.com/#paddy","name":"Paddy Jones","url":"https://paddyjones.com/"},"mainEntity":{"@type":"ItemList","name":"Paddy's albums of 2025","numberOfItems":17,"itemListOrder":"https://schema.org/ItemListOrderAscending","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MusicAlbum","name":"Boys These Days","byArtist":{"@type":"MusicGroup","name":"Sports Team"}}},{"@type":"ListItem","position":2,"item":{"@type":"MusicAlbum","name":"A Complicated Woman","byArtist":{"@type":"MusicGroup","name":"Self Esteem"}}},{"@type":"ListItem","position":3,"item":{"@type":"MusicAlbum","name":"Rainy Sunday Afternoon","byArtist":{"@type":"MusicGroup","name":"The Divine Comedy"}}},{"@type":"ListItem","position":4,"item":{"@type":"MusicAlbum","name":"Middle Spoon","byArtist":{"@type":"MusicGroup","name":"Cheekface"}}},{"@type":"ListItem","position":5,"item":{"@type":"MusicAlbum","name":"viagr aboys","byArtist":{"@type":"MusicGroup","name":"Viagra Boys"}}},{"@type":"ListItem","position":6,"item":{"@type":"MusicAlbum","name":"moisturizer","byArtist":{"@type":"MusicGroup","name":"Wet Leg"}}},{"@type":"ListItem","position":7,"item":{"@type":"MusicAlbum","name":"Get Sunk","byArtist":{"@type":"MusicGroup","name":"Matt Berninger"}}},{"@type":"ListItem","position":8,"item":{"@type":"MusicAlbum","name":"More","byArtist":{"@type":"MusicGroup","name":"Pulp"}}},{"@type":"ListItem","position":9,"item":{"@type":"MusicAlbum","name":"NATIONAL AVERAGE","byArtist":{"@type":"MusicGroup","name":"Big Special"}}},{"@type":"ListItem","position":10,"item":{"@type":"MusicAlbum","name":"Glamours","byArtist":{"@type":"MusicGroup","name":"My Son the Doctor"}}},{"@type":"ListItem","position":11,"item":{"@type":"MusicAlbum","name":"Serene Demon","byArtist":{"@type":"MusicGroup","name":"Art d'Ecco"}}},{"@type":"ListItem","position":12,"item":{"@type":"MusicAlbum","name":"The Scholars","byArtist":{"@type":"MusicGroup","name":"Car Seat Headrest"}}},{"@type":"ListItem","position":13,"item":{"@type":"MusicAlbum","name":"Big in the Suburbs","byArtist":{"@type":"MusicGroup","name":"Welly"}}},{"@type":"ListItem","position":14,"item":{"@type":"MusicAlbum","name":"Goodbye Small Head","byArtist":{"@type":"MusicGroup","name":"Ezra Furman"}}},{"@type":"ListItem","position":15,"item":{"@type":"MusicAlbum","name":"Incompletement","byArtist":{"@type":"MusicGroup","name":"Skorts"}}},{"@type":"ListItem","position":16,"item":{"@type":"MusicAlbum","name":"NEVER ENOUGH","byArtist":{"@type":"MusicGroup","name":"Turnstile"}}},{"@type":"ListItem","position":17,"item":{"@type":"MusicAlbum","name":"Party Time","byArtist":{"@type":"MusicGroup","name":"TVOD"}}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paddyjones.com/"},{"@type":"ListItem","position":2,"name":"Albums of the Year","item":"https://paddyjones.com/albums/"},{"@type":"ListItem","position":3,"name":"2025","item":"https://paddyjones.com/albums/2025/"}]}]}</script></head>
 <body>
 
 
@@ -368,7 +397,7 @@ li.top .wr p { color: var(--ink); }
 
 
   <!-- ============ HOME ============ -->
-  <section class="view wrap" id="v-home" hidden="">
+  <template data-view="v-home"><section class="view wrap" id="v-home" hidden="">
     <section class="hero bleed">
       <div class="bgimg"><img id="heroImg" src="h/hero.jpg" alt="The War On Drugs on stage"></div>
       <a class="hero-cap" id="heroCap" href="/artists/the-war-on-drugs/">The War On Drugs · 2022</a>
@@ -403,10 +432,10 @@ li.top .wr p { color: var(--ink); }
         <div class="grid" id="hOnes"></div>
       </section>
     </div>
-  </section>
+  </section></template>
 
   <!-- ============ GIG LOG ============ -->
-  <section class="view wrap" id="v-gigs" hidden="">
+  <template data-view="v-gigs"><section class="view wrap" id="v-gigs" hidden="">
     <header class="stub">
       <div class="stub-main">
         <span class="eyebrow">Admit one · 2007 to now</span>
@@ -458,21 +487,34 @@ li.top .wr p { color: var(--ink); }
       </div>
     </section>
     <footer><span>Pieced together from ticket emails, calendar entries and old Facebook and Instagram posts, with gaps filled from setlist.fm. Music only: no sport, comedy or theatre. Shows before 2007 or paid for on the door are probably missing.</span></footer>
-  </section>
+  </section></template>
 
-  <!-- ============ ALBUMS ============ -->
-  <section class="view wrap" id="v-albums">
+  <!-- ============ ALBUMS: landing page ============ -->
+  <template data-view="v-albums"><section class="view wrap" id="v-albums" hidden="">
     <header style="display:grid;gap:12px">
-      <div class="eyebrow">Paddy Has Needs · annual blog, 2011–2026</div>
+      <div class="eyebrow">Paddy Has Needs · annual blog since 2010</div>
       <h1>Albums of the Year</h1>
-      <p class="lede">Every year-end list from the blog, ranked the way Paddy ranks them: by how much each record actually got played.</p>
-      <div class="facts" id="facts"><span><b class="num">16</b> years</span><span><b class="num">210</b> albums</span><span><b class="num">142</b> artists</span><span><b class="num">104</b> of them seen live</span></div>
+      <p class="lede">Every year-end list from the blog, ranked the way Paddy ranks them: by how much each record actually got played. Each year has its own page, with the full list, the reviews and (from 2012) that year's Spotify playlist.</p>
+      <div class="facts" id="facts"></div>
     </header>
-    <nav class="rail" id="rail" aria-label="Choose a year"><a href="/albums/2010/" id="y2010" aria-current="false">2010</a><a href="/albums/2011/" id="y2011" aria-current="false">2011</a><a href="/albums/2012/" id="y2012" aria-current="false">2012</a><a href="/albums/2013/" id="y2013" aria-current="false">2013</a><a href="/albums/2014/" id="y2014" aria-current="false">2014</a><a href="/albums/2015/" id="y2015" aria-current="false">2015</a><a href="/albums/2016/" id="y2016" aria-current="false">2016</a><a href="/albums/2017/" id="y2017" aria-current="false">2017</a><a href="/albums/2018/" id="y2018" aria-current="false">2018</a><a href="/albums/2019/" id="y2019" aria-current="false">2019</a><a href="/albums/2020/" id="y2020" aria-current="false">2020</a><a href="/albums/2021/" id="y2021" aria-current="false">2021</a><a href="/albums/2022/" id="y2022" aria-current="false">2022</a><a href="/albums/2023/" id="y2023" aria-current="false">2023</a><a href="/albums/2024/" id="y2024" aria-current="false">2024</a><a href="/albums/2025/" id="y2025" aria-current="true">2025</a></nav>
-    <section class="year" id="year" aria-live="polite">
+    <section class="now" id="aNow" aria-labelledby="aNowH"></section>
+    <section class="all"><h2>Recent number ones</h2><div class="picks" id="picks"></div></section>
+    <section class="all"><h2>Every year</h2><div class="ones" id="ones"></div></section>
+    <section class="all"><h2>Regulars</h2><p class="lede">Artists who made the list in three or more years.</p><div class="most" id="most"></div></section>
+    <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music.</span></footer>
+  </section></template>
+
+  <!-- ============ ALBUMS: one page per year (filled by yearPage) ============ -->
+  <section class="view wrap" id="v-year">
+      <header class="yhead">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/albums/">Albums of the Year</a> / <span aria-current="page">2025</span></nav>
+        <h1>Albums of the Year 2025</h1>
+        <p class="lede">Paddy's top 17 albums of 2025, with Boys These Days by Sports Team at number one, followed by Self Esteem and The Divine Comedy.</p>
+      </header>
+      <div class="year">
       <div class="lead">
-        <div class="cover"><div class="art" style="--n:1"><img alt="Sports Team album cover"></div>
-          <div class="yr">No. 1 · 2025</div><div class="t">Boys These Days</div><div class="a"><a class="tag" href="/artists/sports-team/">Sports Team</a></div></div>
+        <div class="cover"><div class="art" style="--n:1"><img src="c/2025-sports-team-boys-these-days.jpg" alt="Sports Team album cover"></div>
+          <div class="yr">No. 1 · 2025</div><h2 class="t">Boys These Days</h2><div class="a"><a class="tag" href="/artists/sports-team/">Sports Team</a></div></div>
         <p class="why">“From the opening sax riff of I'm in love (Subaru) it was clear that Sports Team had shifted gear for album #3. Slighty more mature, heavily nostalgic but still with their trademark hooks and social commentary. …”</p>
         <figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/vU6cOF65lU0" title="Sports Team - I'm In Love (Subaru)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Sports Team - I'm In Love (Subaru)</figcaption></figure>
         <div class="meta"><span>Top 17</span><a class="chip" href="/artists/sports-team/">Seen live ×2</a></div>
@@ -480,65 +522,65 @@ li.top .wr p { color: var(--ink); }
         <div class="plx"><div class="plh">Favourite songs of 2025 · 2025 Tracks · 90 songs</div><iframe src="https://open.spotify.com/embed/playlist/0uiPOJ8ZiRDDQqCXme5jJh?utm_source=generator&amp;theme=0" height="380" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="2025 Tracks on Spotify"></iframe></div>
       </div>
       <div><ol class="list"><li class="top"><div class="rk">1</div><div class="al">
-        <div class="head"><span class="ttl">Boys These Days</span><span class="art"><a class="tag" href="/artists/sports-team/">Sports Team</a></span><a class="chip" href="/artists/sports-team/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">Boys These Days</h3><span class="art"><a class="tag" href="/artists/sports-team/">Sports Team</a></span><a class="chip" href="/artists/sports-team/">Seen live ×2</a>
         <span class="chip quiet">Also 2020, 2022</span></div>
         <div class="wr"><p>From the opening sax riff of I'm in love (Subaru) it was clear that Sports Team had shifted gear for album #3. Slighty more mature, heavily nostalgic but still with their trademark hooks and social commentary. Takes from the best of the 80s new wave and re-imagines it for Gen Z.</p></div></div></li><li class=""><div class="rk">2</div><div class="al">
-        <div class="head"><span class="ttl">A Complicated Woman</span><span class="art"><a class="tag" href="/artists/self-esteem/">Self Esteem</a></span><a class="chip" href="/artists/self-esteem/">Seen live ×4</a>
+        <div class="head"><h3 class="ttl">A Complicated Woman</h3><span class="art"><a class="tag" href="/artists/self-esteem/">Self Esteem</a></span><a class="chip" href="/artists/self-esteem/">Seen live ×4</a>
         <span class="chip quiet">Also 2019, 2021</span></div>
         <div class="wr"><p>My disappointment at her not touring this in NYC may have knocked her off the top spot if im being honest cos this is another great record from our Becky. The big songs are now EPIC, she's doubled down on choirs, orchestras and made a record set for big stages, but there's still those quirky dance moments I love her for.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/tWfSvC0g0J0" title="Self Esteem - Mother | Later... with Jools Holland" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Self Esteem - Mother | Later... with Jools Holland</figcaption></figure></div></li><li class=""><div class="rk">3</div><div class="al">
-        <div class="head"><span class="ttl">Rainy Sunday Afternoon</span><span class="art"><a class="tag" href="/artists/the-divine-comedy/">The Divine Comedy</a></span>
+        <div class="head"><h3 class="ttl">Rainy Sunday Afternoon</h3><span class="art"><a class="tag" href="/artists/the-divine-comedy/">The Divine Comedy</a></span>
         </div>
         <div class="wr"><p>I'll be honest, I haven't listened to much Divine Comedy in the past 20 years, but every now and again the algo will send me a beauitiful nugget of wisdom from Mr Hannon. Which is how I find myself very surprised to be including them in the top 3 of a 2025 album list. This album is pure gold. Its quintessential Neil Hannon, dry, wry, hilarious but with added emotional depth I wasn't expecting.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/5VXSQQ5YDIU" title="The Divine Comedy - Invisible Thread" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>The Divine Comedy - Invisible Thread</figcaption></figure></div></li><li class=""><div class="rk">4</div><div class="al">
-        <div class="head"><span class="ttl">Middle Spoon</span><span class="art"><a class="tag" href="/artists/cheekface/">Cheekface</a></span><a class="chip" href="/artists/cheekface/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">Middle Spoon</h3><span class="art"><a class="tag" href="/artists/cheekface/">Cheekface</a></span><a class="chip" href="/artists/cheekface/">Seen live ×2</a>
         <span class="chip quiet">Also 2024</span></div>
         <div class="wr"><p>Cheekface continue to make songs that feel like overheard conversations that somehow turned into hooks. The usual dry humour, warm melodies are complimented with a couple of detours in other genres (Ska and Rap) but still ultimately very very Cheekface.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/xfrZOLYyK44" title="Cheekface &quot;Living Lo-Fi&quot; music video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Cheekface "Living Lo-Fi" music video</figcaption></figure></div></li><li class=""><div class="rk">5</div><div class="al">
-        <div class="head"><span class="ttl">viagr aboys</span><span class="art"><a class="tag" href="/artists/viagra-boys/">Viagra Boys</a></span><a class="chip" href="/artists/viagra-boys/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">viagr aboys</h3><span class="art"><a class="tag" href="/artists/viagra-boys/">Viagra Boys</a></span><a class="chip" href="/artists/viagra-boys/">Seen live ×2</a>
         <span class="chip quiet">Also 2019, 2022</span></div>
         <div class="wr"><p>Viagra Boys continue to hold a funhouse mirror up to masculinity, culture, and mortality. It's great to see them playing bigger and bigger stages and showing up on TV. Their biggest album yet.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/UD4jRK5j2Ow" title="Viagra Boys - Man Made of Meat (Official Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Viagra Boys - Man Made of Meat (Official Video)</figcaption></figure></div></li><li class=""><div class="rk">6</div><div class="al">
-        <div class="head"><span class="ttl">moisturizer</span><span class="art"><a class="tag" href="/artists/wet-leg/">Wet Leg</a></span><a class="chip" href="/artists/wet-leg/">Seen live</a>
+        <div class="head"><h3 class="ttl">moisturizer</h3><span class="art"><a class="tag" href="/artists/wet-leg/">Wet Leg</a></span><a class="chip" href="/artists/wet-leg/">Seen live</a>
         <span class="chip quiet">Also 2022</span></div>
         <div class="wr"><p>Wet Leg sound looser, bolder, and more assured on Moisturizer. For the first album they had to live up to the hype of a viral hit which they absolutely did, so with expectations sky high they went and cleared the bar again on album 2. Festival headline sets and world domination awaits.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/lbc6CcZTp5E" title="Wet Leg - mangetout (Official Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Wet Leg - mangetout (Official Video)</figcaption></figure></div></li><li class=""><div class="rk">7</div><div class="al">
-        <div class="head"><span class="ttl">Get Sunk</span><span class="art"><a class="tag" href="/artists/matt-berninger/">Matt Berninger</a></span><a class="chip" href="/artists/matt-berninger/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">Get Sunk</h3><span class="art"><a class="tag" href="/artists/matt-berninger/">Matt Berninger</a></span><a class="chip" href="/artists/matt-berninger/">Seen live ×2</a>
         <span class="chip quiet">Also 2020</span></div>
         <div class="wr"><p>A quietly heavy record, full of emotional undertow and late-night introspection. Berninger’s voice remains a gravitational force, pulling these songs into something deeply human and bruised without ever tipping into self-pity.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/B1vd7b6wicU" title="Matt Berninger - Bonnet Of Pins (Live on KEXP)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Matt Berninger - Bonnet Of Pins (Live on KEXP)</figcaption></figure></div></li><li class=""><div class="rk">8</div><div class="al">
-        <div class="head"><span class="ttl">More</span><span class="art"><a class="tag" href="/artists/pulp/">Pulp</a></span><a class="chip" href="/artists/pulp/">Seen live ×4</a>
+        <div class="head"><h3 class="ttl">More</h3><span class="art"><a class="tag" href="/artists/pulp/">Pulp</a></span><a class="chip" href="/artists/pulp/">Seen live ×4</a>
         </div>
         <div class="wr"><p>After a 24 year album hiatus and on the back of a frankly brilliant world tour you wanted More... Jarvis and co provided with one of their best singles to date and a cohesive album that made everyone realize what's been missing these past 24 years.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/-27a1ugJX8U" title="Pulp - Spike Island (Official Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>Pulp - Spike Island (Official Video)</figcaption></figure></div></li><li class=""><div class="rk">9</div><div class="al">
-        <div class="head"><span class="ttl">NATIONAL AVERAGE</span><span class="art"><a class="tag" href="/artists/big-special/">Big Special</a></span><a class="chip" href="/artists/big-special/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">NATIONAL AVERAGE</h3><span class="art"><a class="tag" href="/artists/big-special/">Big Special</a></span><a class="chip" href="/artists/big-special/">Seen live ×2</a>
         </div>
         <div class="wr"><p>I didn't even realize they had a new album this year until December, when they played NYC. It's quite different to the first album as there's no crooning, its straight post punk, very Yard Act ("talky talky bloke crap, steve lamacq starter pack" TM Getdown Services). Big Special shouldn't have this many good songs from 2 albums, sleeper hit of the year for me.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/3L34H0ebu_k" title="BIG SPECIAL - GOD SAVE THE PONY." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>BIG SPECIAL - GOD SAVE THE PONY.</figcaption></figure></div></li><li class=""><div class="rk">10</div><div class="al">
-        <div class="head"><span class="ttl">Glamours</span><span class="art"><a class="tag" href="/artists/my-son-the-doctor/">My Son the Doctor</a></span><a class="chip" href="/artists/my-son-the-doctor/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">Glamours</h3><span class="art"><a class="tag" href="/artists/my-son-the-doctor/">My Son the Doctor</a></span><a class="chip" href="/artists/my-son-the-doctor/">Seen live ×2</a>
         </div>
         <div class="wr"><p>Alright - we're into the top 10 so you get EMBEDDED VIDEOS! Another NY scene stalwart we've followed a while and I think its the best release of that bunch this year. Catchy indie-rock with killer hooks, fun lyrics and maybe a slight kinship to We Are Scientists.</p></div><figure class="yt"><div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/l4ewRUcj-IA" title="My Son The Doctor - &quot;Barry Bonds&quot; (Official Music Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div><figcaption>My Son The Doctor - "Barry Bonds" (Official Music Video)</figcaption></figure></div></li><li class=""><div class="rk">11</div><div class="al">
-        <div class="head"><span class="ttl">Serene Demon</span><span class="art"><a class="tag" href="/artists/art-d-ecco/">Art d'Ecco</a></span><a class="chip" href="/artists/art-d-ecco/">Seen live</a>
+        <div class="head"><h3 class="ttl">Serene Demon</h3><span class="art"><a class="tag" href="/artists/art-d-ecco/">Art d'Ecco</a></span><a class="chip" href="/artists/art-d-ecco/">Seen live</a>
         </div>
         <div class="wr"><p>Dark, stylish, and shimmering with tension, this record leans into glam’s shadowy corners. Really underrated band and fantastic live.</p><p>Check out True Believer.</p></div></div></li><li class=""><div class="rk">12</div><div class="al">
-        <div class="head"><span class="ttl">The Scholars</span><span class="art"><a class="tag" href="/artists/car-seat-headrest/">Car Seat Headrest</a></span><a class="chip" href="/artists/car-seat-headrest/">Seen live ×3</a>
+        <div class="head"><h3 class="ttl">The Scholars</h3><span class="art"><a class="tag" href="/artists/car-seat-headrest/">Car Seat Headrest</a></span><a class="chip" href="/artists/car-seat-headrest/">Seen live ×3</a>
         <span class="chip quiet">Also 2016</span></div>
         <div class="wr"><p>A dense, ambitious rock opera that rewards patience and repeat listens. Will Toledo builds a world here, full of characters and ideas but still packs some catchy hooks and choruses.</p><p>Check out Gethsemane.</p></div></div></li><li class=""><div class="rk">13</div><div class="al">
-        <div class="head"><span class="ttl">Big in the Suburbs</span><span class="art"><a class="tag" href="/artists/welly/">Welly</a></span>
+        <div class="head"><h3 class="ttl">Big in the Suburbs</h3><span class="art"><a class="tag" href="/artists/welly/">Welly</a></span>
         </div>
         <div class="wr"><p>Packed with personality, this is suburban life turned into sing-along indie rock. Hanging on the coat tails of Sports Team and Blur before them, Welly have written a really fun record.</p><p>Check out the title track, Big in the Suburbs.</p></div></div></li><li class=""><div class="rk">14</div><div class="al">
-        <div class="head"><span class="ttl">Goodbye Small Head</span><span class="art"><a class="tag" href="/artists/ezra-furman/">Ezra Furman</a></span><a class="chip" href="/artists/ezra-furman/">Seen live ×10</a>
+        <div class="head"><h3 class="ttl">Goodbye Small Head</h3><span class="art"><a class="tag" href="/artists/ezra-furman/">Ezra Furman</a></span><a class="chip" href="/artists/ezra-furman/">Seen live ×10</a>
         <span class="chip quiet">Also 2015, 2018, 2019, 2022</span></div>
         <div class="wr"><p>Ezra Furman continues to make music that sounds like it has to exist, whether it’s comfortable or not.</p><p>Check out Jump Out.</p></div></div></li><li class=""><div class="rk">15</div><div class="al">
-        <div class="head"><span class="ttl">Incompletement</span><span class="art"><a class="tag" href="/artists/skorts/">Skorts</a></span><a class="chip" href="/artists/skorts/">Seen live ×2</a>
+        <div class="head"><h3 class="ttl">Incompletement</h3><span class="art"><a class="tag" href="/artists/skorts/">Skorts</a></span><a class="chip" href="/artists/skorts/">Seen live ×2</a>
         </div>
         <div class="wr"><p>Once you get past the horrendous name and see them live you realize they are one of the most polished new bands on the scene. They look and sound like 70s rock stars and have a few bangers ready for radio.</p><p>Check out Bodies.</p></div></div></li><li class=""><div class="rk">16</div><div class="al">
-        <div class="head"><span class="ttl">NEVER ENOUGH</span><span class="art"><a class="tag" href="/artists/turnstile/">Turnstile</a></span><a class="chip" href="/artists/turnstile/">Seen live</a>
+        <div class="head"><h3 class="ttl">NEVER ENOUGH</h3><span class="art"><a class="tag" href="/artists/turnstile/">Turnstile</a></span><a class="chip" href="/artists/turnstile/">Seen live</a>
         </div>
         <div class="wr"><p>Turnstile continue to stretch hardcore into unexpected shapes, blending intensity with texture and space.</p><p>Check out BIRDS.</p></div></div></li><li class=""><div class="rk">17</div><div class="al">
-        <div class="head"><span class="ttl">Party Time</span><span class="art"><a class="tag" href="/artists/tvod/">TVOD</a></span><a class="chip" href="/artists/tvod/">Seen live ×3</a>
+        <div class="head"><h3 class="ttl">Party Time</h3><span class="art"><a class="tag" href="/artists/tvod/">TVOD</a></span><a class="chip" href="/artists/tvod/">Seen live ×3</a>
         </div>
         <div class="wr"><p>A few of our NYC faves released albums this year, first on the list are one the most fun live acts you can see in the city. It's always tricky to nail that sweaty, direct, visceral experience to a record and while I don't think this captures them entirely it does shine a light on Tylers surprising vocal range.</p><p>Check out Uniform.</p></div></div></li></ol>
-        </div></section>
-    <section class="all"><h2>Every number one</h2><div class="ones" id="ones"><a class="one" href="/albums/2010/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2010</span></div><div class="cap"><b>High Violet</b>The National</div></a><a class="one" href="/albums/2011/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2011</span></div><div class="cap"><b>The English Riviera</b>Metronomy</div></a><a class="one" href="/albums/2012/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2012</span></div><div class="cap"><b>An Awesome Wave</b>Alt-J</div></a><a class="one" href="/albums/2013/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2013</span></div><div class="cap"><b>Trouble Will Find Me</b>The National</div></a><a class="one" href="/albums/2014/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2014</span></div><div class="cap"><b>Lost in the Dream</b>The War on Drugs</div></a><a class="one" href="/albums/2015/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2015</span></div><div class="cap"><b>Perpetual Motion People</b>Ezra Furman</div></a><a class="one" href="/albums/2016/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2016</span></div><div class="cap"><b>Teens of Denial</b>Car Seat Headrest</div></a><a class="one" href="/albums/2017/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2017</span></div><div class="cap"><b>A Fever Dream</b>Everything Everything</div></a><a class="one" href="/albums/2018/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2018</span></div><div class="cap"><b>Joy as an Act of Resistance</b>IDLES</div></a><a class="one" href="/albums/2019/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2019</span></div><div class="cap"><b>Compliments Please</b>Self Esteem</div></a><a class="one" href="/albums/2020/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2020</span></div><div class="cap"><b>The New Abnormal</b>The Strokes</div></a><a class="one" href="/albums/2021/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2021</span></div><div class="cap"><b>Prioritise Pleasure</b>Self Esteem</div></a><a class="one" href="/albums/2022/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2022</span></div><div class="cap"><b>Gulp!</b>Sports Team</div></a><a class="one" href="/albums/2023/"><div class="mini" style="--n:2"><img alt="" loading="lazy"><img alt="" loading="lazy"><span class="num">2023</span></div><div class="cap"><b>First Two Pages of Frankenstein / Laugh Track</b>The National</div></a><a class="one" href="/albums/2024/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2024</span></div><div class="cap"><b>It's Sorted</b>Cheekface</div></a><a class="one" href="/albums/2025/"><div class="mini" style="--n:1"><img alt="" loading="lazy"><span class="num">2025</span></div><div class="cap"><b>Boys These Days</b>Sports Team</div></a></div></section>
-    <section class="all"><h2>Regulars</h2><p class="lede">Artists who made the list in three or more years.</p><div class="most" id="most"><div><span><a class="tag" href="/artists/ezra-furman/">Ezra Furman</a> <span class="num" style="color:var(--muted)">×5</span></span><span class="yrs">'15 '18 '19 '22 '25</span></div><div><span><a class="tag" href="/artists/the-national/">The National</a> <span class="num" style="color:var(--muted)">×5</span></span><span class="yrs">'10 '13 '17 '19 '23</span></div><div><span><a class="tag" href="/artists/everything-everything/">Everything Everything</a> <span class="num" style="color:var(--muted)">×4</span></span><span class="yrs">'13 '17 '22 '24</span></div><div><span><a class="tag" href="/artists/foals/">Foals</a> <span class="num" style="color:var(--muted)">×4</span></span><span class="yrs">'10 '13 '15 '19</span></div><div><span><a class="tag" href="/artists/gorillaz/">Gorillaz</a> <span class="num" style="color:var(--muted)">×4</span></span><span class="yrs">'10 '17 '20 '23</span></div><div><span><a class="tag" href="/artists/jack-white/">Jack White</a> <span class="num" style="color:var(--muted)">×4</span></span><span class="yrs">'12 '14 '22 '24</span></div><div><span><a class="tag" href="/artists/jeff-rosenstock/">Jeff Rosenstock</a> <span class="num" style="color:var(--muted)">×4</span></span><span class="yrs">'16 '18 '20 '23</span></div><div><span><a class="tag" href="/artists/alt-j/">Alt-J</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'12 '17 '22</span></div><div><span><a class="tag" href="/artists/arcade-fire/">Arcade Fire</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'10 '13 '17</span></div><div><span><a class="tag" href="/artists/bombay-bicycle-club/">Bombay Bicycle Club</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'10 '14 '23</span></div><div><span><a class="tag" href="/artists/fontaines-d-c/">Fontaines D.C.</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'19 '22 '24</span></div><div><span><a class="tag" href="/artists/idles/">IDLES</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'18 '20 '24</span></div><div><span><a class="tag" href="/artists/self-esteem/">Self Esteem</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'19 '21 '25</span></div><div><span><a class="tag" href="/artists/sports-team/">Sports Team</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'20 '22 '25</span></div><div><span><a class="tag" href="/artists/the-bug-club/">The Bug Club</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'22 '23 '24</span></div><div><span><a class="tag" href="/artists/viagra-boys/">Viagra Boys</a> <span class="num" style="color:var(--muted)">×3</span></span><span class="yrs">'19 '22 '25</span></div></div></section>
-    <footer><span>Words from the Paddy Has Needs blog, 2011–2026. Album artwork via Apple Music. Videos open on YouTube.</span></footer>
-  </section>
+        </div>
+      </div>
+      <nav class="pn" aria-label="Previous and next year"><a class="" href="/albums/2024/"><b>← 2024</b><span>It's Sorted, Cheekface</span></a></nav>
+      <nav class="rail" id="rail" aria-label="All years"><a href="/albums/2025/" aria-current="page">2025</a><a href="/albums/2024/">2024</a><a href="/albums/2023/">2023</a><a href="/albums/2022/">2022</a><a href="/albums/2021/">2021</a><a href="/albums/2020/">2020</a><a href="/albums/2019/">2019</a><a href="/albums/2018/">2018</a><a href="/albums/2017/">2017</a><a href="/albums/2016/">2016</a><a href="/albums/2015/">2015</a><a href="/albums/2014/">2014</a><a href="/albums/2013/">2013</a><a href="/albums/2012/">2012</a><a href="/albums/2011/">2011</a><a href="/albums/2010/">2010</a></nav>
+      <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music. Videos from YouTube.</span></footer></section>
 
   <!-- ============ ARTISTS INDEX ============ -->
-  <section class="view wrap" id="v-artists" hidden="">
+  <template data-view="v-artists"><section class="view wrap" id="v-artists" hidden="">
     <header style="display:grid;gap:12px">
       <div class="eyebrow">Everyone in the log and the lists</div>
       <h1>Artists</h1>
@@ -557,10 +599,10 @@ li.top .wr p { color: var(--ink); }
       <div class="keyline"><span><b class="num" style="color:var(--accent)">3×</b> times seen live</span><span><b style="color:var(--gold)">AOTY</b> in Albums of the Year</span><span><b style="color:var(--fest)">Photos</b> has Instagram photos</span></div>
       <div class="idx" id="idx"></div>
     </section>
-  </section>
+  </section></template>
 
   <!-- ============ ARTIST PAGE ============ -->
-  <section class="view wrap" id="v-artist" hidden=""></section>
+  <template data-view="v-artist"><section class="view wrap" id="v-artist" hidden=""></section></template>
 
 </main>
 
@@ -570,6 +612,8 @@ li.top .wr p { color: var(--ink); }
 </div>
 
 <script>
+// Pre-rendered pages park the views they don't show in <template>s (tools/prerender.py). Put them back before anything runs.
+document.querySelectorAll('template[data-view]').forEach(t => t.replaceWith(t.content));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const norm = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/^the /, '').replace(/[^a-z0-9]/g, '');
@@ -598,6 +642,11 @@ const plCard = (p, year) => HOSTED ? `<div class="plx"><div class="plh">Favourit
 const canon = a => (BYKEY.get(norm(a)) || {}).name || a; // one name per artist in counts
 const HOSTED = true; // set true by the live build: shows the real Spotify player
 const PLAYLIST_NOW = { year: 2026, id: "0PyaYvtewOYXwGD6dbsnri", title: "2026 Tracks", n: 126 };
+const nowPlayer = () => HOSTED
+  ? `<iframe src="https://open.spotify.com/embed/playlist/${PLAYLIST_NOW.id}?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(PLAYLIST_NOW.title)} on Spotify"></iframe>` : '';
+// Number ones featured on the Albums landing page, newest first (the first one is shown large).
+// "q" is a line lifted word for word from that year's review; the build fails if it stops matching.
+const PICKS = [{"year": 2025, "q": "Takes from the best of the 80s new wave and re-imagines it for Gen Z."}, {"year": 2024, "q": "It's got everything I want in my bands, smart, funny lyrics, catchy melodies and they're doing it all on their own terms."}, {"year": 2023, "q": "Most bands would kill to have one record this good in their whole career, its frankly not fair they can do two this good in a year."}, {"year": 2021, "q": "Prioritise Pleasure does everything the debut did, but on a bigger scale, catchy choruses, hilarious lyrics, brilliant and interesting compositions"}, {"year": 2020, "q": "For a short period in the early 2000′s they were the best band in the world, The New Abnormal proves that they can be again."}];
 const HOME_PHOTOS = [{"key": "hero", "file": "h/hero.jpg", "gig": 48, "title": "The War On Drugs", "date": "2022-01-29", "venue": "", "slug": "a-the-war-on-drugs"}, {"key": "s0", "file": "h/s0.jpg", "gig": 6, "title": "Gorillaz", "date": "2026-09-29", "venue": "Madison Square Garden", "slug": "a-gorillaz"}, {"key": "s1", "file": "h/s1.jpg", "gig": 172, "title": "Getdown Services", "date": "2026-04-16", "venue": "Elsewhere - The Hall", "slug": "a-getdown-services"}, {"key": "s2", "file": "h/s2.jpg", "gig": 422, "title": "Yard Act", "date": "2024-10-12", "venue": "Irving Plaza", "slug": "a-yard-act"}, {"key": "s3", "file": "h/s3.jpg", "gig": 163, "title": "The New Colossus Festival 2025", "date": "2025-03", "venue": "Lower East Side venues", "slug": "a-new-colossus-festival"}, {"key": "s4", "file": "h/s4.jpg", "gig": 107, "title": "Ezra Furman", "date": "2025-10-29", "venue": "Webster Hall", "slug": "a-ezra-furman"}, {"key": "s5", "file": "h/s5.jpg", "gig": 425, "title": "Bodega", "date": "2024-05-18", "venue": "Flemington DIY", "slug": "a-bodega"}, {"key": "s6", "file": "h/s6.jpg", "gig": 441, "title": "Austin City Limits 2018", "date": "2018-10-05", "venue": "Zilker Park", "slug": null}];
 function buildHome() {
   const att = D.gigs.filter(g => g.status === "attended"), gigsOnly = att.filter(g => g.type === "gig"), seenAt = att.filter(g => g.type === "gig" || g.type === "festival");
@@ -616,9 +665,8 @@ function buildHome() {
   document.getElementById('hMostRun').innerHTML = top.slice(1, 4).map(([a, c]) => `${link(a, '')} ${c}`).join(' · ');
   // playlist
   const P = PLAYLIST_NOW, purl = `https://open.spotify.com/playlist/${P.id}`;
-  document.getElementById('hPlay').innerHTML = `<span class="lbl">Playlist · ${P.year}</span><b>${esc(P.title)}</b>` + (HOSTED
-    ? `<iframe src="https://open.spotify.com/embed/playlist/${P.id}?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(P.title)} on Spotify"></iframe>`
-    : `<span>${P.n} songs, added through the year.</span><a class="btn" href="${purl}" target="_blank" rel="noopener">Play on Spotify</a>`);
+  document.getElementById('hPlay').innerHTML = `<span class="lbl">Playlist · ${P.year}</span><b>${esc(P.title)}</b>` + (nowPlayer()
+    || `<span>${P.n} songs, added through the year.</span><a class="btn" href="${purl}" target="_blank" rel="noopener">Play on Spotify</a>`);
   // this year + next up
   const today = new Date().toISOString().slice(0, 10), Y = today.slice(0, 4);
   const short = g => { const d = fmtDate(g); return d.replace(' ' + Y, ''); };
@@ -732,7 +780,7 @@ function buildGigs() {
 }
 
 /* ---------------- Albums ---------------- */
-let showYear;
+let yearPage;
 function buildAlbums() {
   const YEARS = AL.years, COVERS = AL.covers, THUMBS = AL.thumbs;
   const seenCount = a => { const e = BYKEY.get(norm(a)); return e ? e.gigs.filter(id => GBYID.get(id)?.status === "attended").length : 0; };
@@ -744,26 +792,28 @@ function buildAlbums() {
   const artists = new Map(); allAlbums.forEach(a => { if (!artists.has(a.artist)) artists.set(a.artist, []); artists.get(a.artist).push(a.year); });
   const seenArtists = [...artists.keys()].filter(a => seenCount(a) > 0).length;
   document.getElementById('facts').innerHTML = `<span><b class="num">${YEARS.length}</b> years</span><span><b class="num">${allAlbums.length}</b> albums</span><span><b class="num">${artists.size}</b> artists</span><span><b class="num">${seenArtists}</b> of them seen live</span>`;
-  const rail = document.getElementById('rail');
-  rail.innerHTML = YEARS.map(y => `<a href="#albums-${y.year}" id="y${y.year}">${y.year}</a>`).join('');
   const prevYears = (artist, year) => (artists.get(artist) || []).filter(x => x < year);
-  showYear = year => {
-    const y = YEARS.find(x => x.year === year) || YEARS[YEARS.length - 1]; year = y.year;
-    rail.querySelectorAll('a').forEach(b => b.setAttribute('aria-current', b.textContent == year));
-    const sel = document.getElementById('y' + year); if (sel) rail.scrollLeft = sel.offsetLeft - rail.offsetLeft - (rail.clientWidth - sel.offsetWidth) / 2;
-    try { localStorage.setItem('aoty-year', year); } catch (e) {}
+  yearPage = year => {
+    const at = YEARS.findIndex(x => x.year === year), y = YEARS[at], older = YEARS[at - 1], newer = YEARS[at + 1];
     const top = y.albums[0], ranked = y.albums.filter(a => a.rank), extra = y.albums.filter(a => !a.rank);
     
     const row = a => { const p = prevYears(a.artist, year);
       return `<li class="${a.rank === 1 ? 'top' : ''}"><div class="rk">${a.rank ?? '–'}</div><div class="al">
-        <div class="head"><span class="ttl">${esc(a.title)}</span><span class="art">${link(a.artist)}</span>${seenChip(a.artist)}
+        <div class="head"><h3 class="ttl">${esc(a.title)}</h3><span class="art">${link(a.artist)}</span>${seenChip(a.artist)}
         ${p.length ? `<span class="chip quiet">Also ${p.join(', ')}</span>` : ''}</div>
         ${(a.text || []).length ? `<div class="wr">${a.text.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}${a.rank !== 1 ? vidCard(a.video) : ''}</div></li>`; };
     const cv = coversFor(year);
-    document.getElementById('year').innerHTML = `
+    const pn = (o, cls, dir) => o ? `<a class="${cls}" href="#albums-${o.year}"><b>${dir === 'l' ? '← ' : ''}${o.year}${dir === 'r' ? ' →' : ''}</b><span>${esc(o.albums[0].title)}, ${esc(o.albums[0].artist)}</span></a>` : '';
+    document.getElementById('v-year').innerHTML = `
+      <header class="yhead">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#albums">Albums of the Year</a> / <span aria-current="page">${year}</span></nav>
+        <h1>Albums of the Year ${year}</h1>
+        <p class="lede">${esc(yearIntro(y))}</p>
+      </header>
+      <div class="year">
       <div class="lead">
         <div class="cover"><div class="art" style="--n:${cv.length || 1}">${cv.map((c, i) => `<img src="${c}" alt="${esc(top.artist)} album cover${cv.length > 1 ? ' ' + (i + 1) : ''}">`).join('')}</div>
-          <div class="yr">No. 1 · ${year}</div><div class="t">${esc(top.title)}</div><div class="a">${link(top.artist)}</div></div>
+          <div class="yr">No. 1 · ${year}</div><h2 class="t">${esc(top.title)}</h2><div class="a">${link(top.artist)}</div></div>
         ${pull(top) ? `<p class="why">“${esc(pull(top))}”</p>` : ''}
         ${vidCard(top.video)}
         <div class="meta"><span>${ranked.length > 1 ? 'Top ' + ranked.length : 'Album of the year'}</span>${seenChip(top.artist)}</div>
@@ -771,9 +821,19 @@ function buildAlbums() {
         ${y.playlist ? plCard(y.playlist, year) : ''}
       </div>
       <div><ol class="list">${ranked.map(row).join('')}</ol>
-        ${extra.length ? `<div class="more">Also named as favourites that year</div><ol class="list">${extra.map(row).join('')}</ol>` : ''}</div>`;
+        ${extra.length ? `<h2 class="more">Also named as favourites that year</h2><ol class="list">${extra.map(row).join('')}</ol>` : ''}</div>
+      </div>
+      <nav class="pn" aria-label="Previous and next year">${pn(older, '', 'l')}${pn(newer, 'nx', 'r')}</nav>
+      <nav class="rail" id="rail" aria-label="All years">${YEARS.slice().reverse().map(o => `<a href="#albums-${o.year}"${o.year === year ? ' aria-current="page"' : ''}>${o.year}</a>`).join('')}</nav>
+      <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music. Videos from YouTube.</span></footer>`;
   };
-  document.getElementById('ones').innerHTML = YEARS.map(y => { const a = y.albums[0], cv = coversFor(y.year);
+  // landing page: this year's playlist, then the featured number ones
+  const P = PLAYLIST_NOW;
+  document.getElementById('aNow').innerHTML = `<div class="nowt"><span class="eyebrow">Playlist · ${P.year}</span><h2 id="aNowH">${esc(P.title)}</h2><p class="lede">Paddy's favourite songs of ${P.year}, added through the year.</p>${HOSTED ? '' : `<a class="btn2" href="https://open.spotify.com/playlist/${P.id}" target="_blank" rel="noopener">Play on Spotify</a>`}</div>${HOSTED ? `<div>${nowPlayer()}</div>` : ''}`;
+  document.getElementById('picks').innerHTML = PICKS.map(p => { const y = YEARS.find(o => o.year === p.year), a = y.albums[0], cv = coversFor(p.year);
+    return `<article class="pick"><div class="cv" style="--n:${cv.length || 1}">${cv.map(c => `<img src="${c}" width="420" height="420" alt="${esc(a.title)} by ${esc(a.artist)}, album cover">`).join('')}</div>
+      <div class="pt"><span class="yr">No. 1 · ${p.year}</span><h3>${esc(a.title)}</h3><span>${link(a.artist)}</span><blockquote>“${esc(p.q)}”</blockquote><a class="go" href="#albums-${p.year}">Albums of the Year ${p.year} →</a></div></article>`; }).join('');
+  document.getElementById('ones').innerHTML = YEARS.slice().reverse().map(y => { const a = y.albums[0], cv = coversFor(y.year);
     return `<a class="one" href="#albums-${y.year}"><div class="mini" style="--n:${cv.length || 1}">${cv.map(c => `<img src="${c}" alt="" loading="lazy">`).join('')}<span class="num">${y.year}</span></div><div class="cap"><b>${esc(a.title)}</b>${esc(a.artist)}</div></a>`; }).join('');
   const reg = [...artists.entries()].map(([a, ys]) => [a, [...new Set(ys)].sort()]).filter(([, ys]) => ys.length >= 3).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
   document.getElementById('most').innerHTML = reg.map(([a, ys]) => `<div><span>${link(a)} <span class="num" style="color:var(--muted)">×${ys.length}</span></span><span class="yrs">${ys.map(v => "'" + String(v).slice(2)).join(' ')}</span></div>`).join('');
@@ -905,37 +965,65 @@ function fixLinks(root) {
   if (!PATHS) return;
   root.querySelectorAll('a[href^="#"]').forEach(a => { const t = a.getAttribute('href').slice(1); if (isTok(t)) a.setAttribute('href', tokToPath(t)); });
 }
-function setMeta(title, desc, tok) {
+function setMeta(title, desc, tok, m = {}) {
   document.title = title;
   const set = (sel, attr, v) => { let el = document.head.querySelector(sel); if (el) el.setAttribute(attr, v); };
   set('meta[name="description"]', 'content', desc); set('meta[property="og:title"]', 'content', title);
   set('meta[property="og:description"]', 'content', desc); set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', desc);
+  set('meta[property="og:image"]', 'content', SITE + '/' + (m.img || 'og.jpg')); set('meta[name="twitter:image"]', 'content', SITE + '/' + (m.img || 'og.jpg'));
+  set('meta[property="og:image:alt"]', 'content', m.alt || 'The War On Drugs on stage, photographed by Paddy');
+  document.getElementById('ld-page')?.remove();
+  if (PATHS && m.ld) { const el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ld-page'; el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': m.ld }).replace(/</g, '\\u003c'); document.head.append(el); }
   const url = SITE + tokToPath(tok); set('link[rel="canonical"]', 'href', url); set('meta[property="og:url"]', 'content', url);
 }
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// Search titles, descriptions and structured data for the album pages
+const listName = y => { const r = y.albums.filter(a => a.rank).length; return r > 1 ? `Top ${r}` : ''; };
+function yearIntro(y) {
+  const a = y.albums[0], r = y.albums.filter(x => x.rank).length, more = y.albums.slice(1, 3);
+  return (r > 1 ? `Paddy's top ${r} albums of ${y.year}, with ${a.title} by ${a.artist} at number one` + (more.length === 2 ? `, followed by ${more.map(x => x.artist).join(' and ')}.` : '.')
+    : `Paddy's album of ${y.year} is ${a.title} by ${a.artist}, with ${y.albums.length - 1} more favourites from the year.`);
+}
+const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, tok], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + tokToPath(tok) })) });
+const PADDY = { '@type': 'Person', '@id': SITE + '/#paddy', name: 'Paddy Jones', url: SITE + '/' };
+function albumsMeta(tok) {
+  const y = AL.years.find(x => 'albums-' + x.year === tok), first = AL.years[0].year, last = AL.years[AL.years.length - 1].year;
+  if (!y) { const url = SITE + '/albums/', d = `Paddy's albums of the year for every year from ${first} to ${last}: ranked lists, reviews, number ones and Spotify playlists.`;
+    return [`Albums of the Year ${first}–${last}: Every List · Paddy Has Needs`, d, { img: 'og/albums.jpg', alt: `Covers of Paddy's recent number one albums`, ld: [
+      { '@type': 'CollectionPage', '@id': url, url, name: 'Albums of the Year', description: d, inLanguage: 'en', isPartOf: { '@id': SITE + '/#site' }, author: PADDY,
+        mainEntity: { '@type': 'ItemList', numberOfItems: AL.years.length, itemListElement: AL.years.slice().reverse().map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: `Albums of the Year ${o.year}`, url: SITE + `/albums/${o.year}/` })) } },
+      crumbs([['Home', 'home'], ['Albums of the Year', 'albums']])] }]; }
+  const a = y.albums[0], url = SITE + tokToPath(tok), t = listName(y), vids = y.albums.some(x => x.video), revs = y.albums.some(x => (x.text || []).length);
+  const d = `Paddy's best albums of ${y.year}. Number one: ${a.title} by ${a.artist}. ${t ? t + ' ranked' : plural(y.albums.length, 'favourite')}${revs ? ', with reviews' + (vids ? ' and videos' : '') : ''}${y.playlist ? `, plus the ${y.year} Spotify playlist` : ''}.`;
+  const album = x => ({ '@type': 'MusicAlbum', name: x.title, byArtist: { '@type': 'MusicGroup', name: x.artist } });
+  const ranked = y.albums.filter(x => x.rank);
+  return [`Best Albums of ${y.year}${t ? ': ' + t : ''} · Paddy Has Needs`, d, { img: `og/albums-${y.year}.jpg`, alt: `${a.title} by ${a.artist}, album cover`, ld: [
+    { '@type': 'CollectionPage', '@id': url, url, name: `Albums of the Year ${y.year}`, description: d, inLanguage: 'en', image: `${SITE}/og/albums-${y.year}.jpg`, isPartOf: { '@id': SITE + '/#site' }, author: PADDY,
+      mainEntity: { '@type': 'ItemList', name: `Paddy's albums of ${y.year}`, numberOfItems: ranked.length, itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: ranked.map(x => ({ '@type': 'ListItem', position: x.rank, item: album(x) })) } },
+    crumbs([['Home', 'home'], ['Albums of the Year', 'albums'], [String(y.year), tok]])] }];
+}
 function metaFor(view, tok) {
   const att = D.gigs.filter(g => g.status === 'attended');
   if (view === 'gigs') return [`Gig Log · Paddy Has Needs`, `Every gig Paddy has been to since 2007: ${att.length} shows, with the most-seen bands, venues and cities, and photos from the night.`];
-  if (view === 'albums') { const y = AL.years.find(x => 'albums-' + x.year === tok) || AL.years[AL.years.length - 1], a = y.albums[0];
-    return [`Albums of ${y.year} · Paddy Has Needs`, `Paddy's favourite albums of ${y.year}: number one is ${a.title} by ${a.artist}. ${y.albums.length > 1 ? plural(y.albums.length, 'album') + ' ranked with reviews' + (y.albums.some(a => a.video) ? ' and videos' : '') : 'Review' + (a.video ? ' and video' : '')}${y.playlist ? ', plus his ' + y.year + ' Spotify playlist' : ''}.`]; }
+  if (view === 'albums' || view === 'year') return albumsMeta(tok);
   if (view === 'artists') return [`Artists · Paddy Has Needs`, `A to Z of every artist Paddy has seen live or picked in his albums of the year, with gig photos and stats.`];
   if (view === 'artist') { const e = BYSLUG.get(tok), n = e.gigs.filter(id => GBYID.get(id)?.status === 'attended').length, ys = [...new Set(e.albums.map(a => a.year))];
     return [`${e.name} · Paddy Has Needs`, `${e.name}${n ? ': seen live ' + plural(n, 'time') : ''}${ys.length ? (n ? ', ' : ': ') + 'in Paddy\'s albums of the year ' + ys.join(', ') : ''}. Dates, venues and photos from every show.`]; }
   return [`Paddy Has Needs · a living music journal`, `Every gig Paddy has been to since 2007 (${att.length} and counting), photos from the pit, his albums of the year since 2010 and a Spotify playlist for every year.`];
 }
 function route() {
-  const h = curTok();
-  let view = 'home';
+  let h = curTok(), view = 'home';
   if (h === 'gigs') view = 'gigs';
-  else if (h === 'albums' || h.startsWith('albums-')) { view = 'albums'; let y = +h.split('-')[1]; if (!y) { try { y = +localStorage.getItem('aoty-year'); } catch (e) {} } showYear(y); }
+  else if (h.startsWith('albums-') && AL.years.some(y => 'albums-' + y.year === h)) { view = 'year'; yearPage(+h.slice(7)); }
+  else if (h === 'albums' || h.startsWith('albums-')) { view = 'albums'; h = 'albums'; }
   else if (h === 'artists') view = 'artists';
   else if (h.startsWith('a-') && BYSLUG.has(h)) { view = 'artist'; artistPage(BYSLUG.get(h)); }
-  ['home', 'gigs', 'albums', 'artists', 'artist'].forEach(k => document.getElementById('v-' + k).hidden = k !== view);
-  document.querySelectorAll('.nav a.tab').forEach(a => { if (a.dataset.v === view || (view === 'artist' && a.dataset.v === 'artists')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const [title, desc] = metaFor(view, h); setMeta(title, desc, view === 'home' ? 'home' : h);
+  ['home', 'gigs', 'albums', 'year', 'artists', 'artist'].forEach(k => document.getElementById('v-' + k).hidden = k !== view);
+  document.querySelectorAll('.nav a.tab').forEach(a => { if (a.dataset.v === view || (view === 'artist' && a.dataset.v === 'artists') || (view === 'year' && a.dataset.v === 'albums')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const [title, desc, m] = metaFor(view, h); setMeta(title, desc, view === 'home' ? 'home' : h, m);
   fixLinks(document);
-  if (!h.startsWith('albums-') || !route.started) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
   if (route.started) document.getElementById('main').focus({ preventScroll: true });
   route.started = true;
 }

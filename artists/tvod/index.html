@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
 <style>
 /* Layout: one site, three rooms. Sticky ticket-strip nav; Gig Log (stub header, stats, boards, table),
-   Albums of the Year (year rail, sleeve + ranked list), Artists (index + one page per artist/event:
+   Albums of the Year (landing page + one page per year: sleeve + ranked list), Artists (index + one page per artist/event:
    tags, AOTY entries, then every gig as its own stub card with Instagram photos, video and captions). */
 :root {
   /* Layout: full-bleed photo hero, sideways photo strip, then stats, lists and covers on a 1200px column.
@@ -221,10 +221,10 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 6px; border-
 /* ===== Albums ===== */
 .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-data); font-size: .8rem; color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 500; }
-.rail { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.rail { display: flex; flex-wrap: wrap; gap: 6px; }
 .rail a { flex: 0 0 auto; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; padding: 6px 12px 4px; border: 1px solid var(--rule); background: var(--paper); color: var(--muted); border-radius: 4px; text-decoration: none; }
 .rail a:hover { color: var(--ink); border-color: var(--muted); }
-.rail a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rail a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .year { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: start; }
 @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); } }
 .lead { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); }
@@ -233,6 +233,7 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 6px; border-
 .cover .art { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 6px; }
 .cover img { width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 12px 30px -16px rgba(0,0,0,.45); background: var(--rule); }
 .cover .yr { font-family: var(--font-data); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.cover h2.t { letter-spacing: 0; }
 .cover .t { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; line-height: .92; font-size: clamp(1.8rem, 5vw, 2.4rem); text-wrap: balance; overflow-wrap: anywhere; }
 .cover .a { font-weight: 600; }
 .lead .why { font-style: italic; color: var(--muted); font-size: .95rem; }
@@ -244,7 +245,8 @@ ol.list li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0
 li.top .rk { color: var(--gold); }
 .al { display: grid; gap: 4px; min-width: 0; }
 .al .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.al .ttl { font-weight: 600; font-size: 1.02rem; }
+.al .ttl { font-family: var(--font-body); font-weight: 600; font-size: 1.02rem; letter-spacing: 0; line-height: 1.5; }
+h2.more { font-weight: 400; letter-spacing: 0; line-height: 1.5; }
 .al .art { color: var(--muted); }
 .wr { display: grid; gap: 8px; margin-top: 2px; }
 .wr p { font-size: .92rem; color: var(--muted); max-width: 68ch; }
@@ -266,10 +268,37 @@ li.top .wr p { color: var(--ink); }
 .vid:hover .vt b { text-decoration: underline; }
 .vid .vt b { font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 460px) { .vid { grid-template-columns: 120px minmax(0, 1fr); } }
+.yhead { display: grid; gap: 12px; }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px 32px; align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 24px; }
+.now .nowt { display: grid; gap: 12px; justify-items: start; }
+.now h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.now iframe { display: block; width: 1px; min-width: 100%; max-width: 100%; border: 0; border-radius: 12px; }
+.btn2 { display: inline-block; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 999px; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+.pick { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pick:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.pick .cv { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 4px; align-items: start; }
+.pick .cv img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 3px; background: var(--rule); }
+.pick .pt { display: grid; gap: 8px; min-width: 0; }
+.pick .yr { font-family: var(--font-data); font-size: .75rem; color: var(--gold); }
+.pick h3 { overflow-wrap: anywhere; }
+.pick:first-child h3 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: .95; }
+.pick blockquote { margin: 0; color: var(--muted); max-width: 60ch; }
+.pick:first-child blockquote { font-size: 1.1rem; }
+.pick .go { font-weight: 600; min-height: 24px; }
+.pn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.pn a { display: grid; gap: 4px; color: inherit; text-decoration: none; min-width: 0; }
+.pn a:hover b, .pn a:focus-visible b { text-decoration: underline; }
+.pn b { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; letter-spacing: -.03em; line-height: 1.1; }
+.pn span { color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.pn .nx { text-align: right; grid-column: 2; }
+@media (max-width: 860px) { .picks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .now { grid-template-columns: minmax(0, 1fr); padding: 18px; } }
+@media (max-width: 600px) { .pick, .pick:first-child { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; } .pick:first-child { grid-template-columns: minmax(0, 1fr); } }
 .more { font-family: var(--font-data); font-size: .76rem; color: var(--muted); padding-top: 10px; }
 .all { display: grid; gap: 18px; }
 .ones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-.one { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+.one { display: grid; gap: 6px; align-content: start; text-decoration: none; color: inherit; }
 .one .mini { aspect-ratio: 1; max-width: 100%; border-radius: 2px; position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); background: var(--rule); }
 .one .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .one .mini span { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; line-height: 1; padding: 5px 7px 3px; }
@@ -368,7 +397,7 @@ li.top .wr p { color: var(--ink); }
 
 
   <!-- ============ HOME ============ -->
-  <section class="view wrap" id="v-home" hidden="">
+  <template data-view="v-home"><section class="view wrap" id="v-home" hidden="">
     <section class="hero bleed">
       <div class="bgimg"><img id="heroImg" src="h/hero.jpg" alt="The War On Drugs on stage"></div>
       <a class="hero-cap" id="heroCap" href="/artists/the-war-on-drugs/">The War On Drugs · 2022</a>
@@ -403,10 +432,10 @@ li.top .wr p { color: var(--ink); }
         <div class="grid" id="hOnes"></div>
       </section>
     </div>
-  </section>
+  </section></template>
 
   <!-- ============ GIG LOG ============ -->
-  <section class="view wrap" id="v-gigs" hidden="">
+  <template data-view="v-gigs"><section class="view wrap" id="v-gigs" hidden="">
     <header class="stub">
       <div class="stub-main">
         <span class="eyebrow">Admit one · 2007 to now</span>
@@ -458,25 +487,28 @@ li.top .wr p { color: var(--ink); }
       </div>
     </section>
     <footer><span>Pieced together from ticket emails, calendar entries and old Facebook and Instagram posts, with gaps filled from setlist.fm. Music only: no sport, comedy or theatre. Shows before 2007 or paid for on the door are probably missing.</span></footer>
-  </section>
+  </section></template>
 
-  <!-- ============ ALBUMS ============ -->
-  <section class="view wrap" id="v-albums" hidden="">
+  <!-- ============ ALBUMS: landing page ============ -->
+  <template data-view="v-albums"><section class="view wrap" id="v-albums" hidden="">
     <header style="display:grid;gap:12px">
-      <div class="eyebrow">Paddy Has Needs · annual blog, 2011–2026</div>
+      <div class="eyebrow">Paddy Has Needs · annual blog since 2010</div>
       <h1>Albums of the Year</h1>
-      <p class="lede">Every year-end list from the blog, ranked the way Paddy ranks them: by how much each record actually got played.</p>
+      <p class="lede">Every year-end list from the blog, ranked the way Paddy ranks them: by how much each record actually got played. Each year has its own page, with the full list, the reviews and (from 2012) that year's Spotify playlist.</p>
       <div class="facts" id="facts"></div>
     </header>
-    <nav class="rail" id="rail" aria-label="Choose a year"></nav>
-    <section class="year" id="year" aria-live="polite"></section>
-    <section class="all"><h2>Every number one</h2><div class="ones" id="ones"></div></section>
+    <section class="now" id="aNow" aria-labelledby="aNowH"></section>
+    <section class="all"><h2>Recent number ones</h2><div class="picks" id="picks"></div></section>
+    <section class="all"><h2>Every year</h2><div class="ones" id="ones"></div></section>
     <section class="all"><h2>Regulars</h2><p class="lede">Artists who made the list in three or more years.</p><div class="most" id="most"></div></section>
-    <footer><span>Words from the Paddy Has Needs blog, 2011–2026. Album artwork via Apple Music. Videos open on YouTube.</span></footer>
-  </section>
+    <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music.</span></footer>
+  </section></template>
+
+  <!-- ============ ALBUMS: one page per year (filled by yearPage) ============ -->
+  <template data-view="v-year"><section class="view wrap" id="v-year" hidden=""></section></template>
 
   <!-- ============ ARTISTS INDEX ============ -->
-  <section class="view wrap" id="v-artists" hidden="">
+  <template data-view="v-artists"><section class="view wrap" id="v-artists" hidden="">
     <header style="display:grid;gap:12px">
       <div class="eyebrow">Everyone in the log and the lists</div>
       <h1>Artists</h1>
@@ -495,7 +527,7 @@ li.top .wr p { color: var(--ink); }
       <div class="keyline"><span><b class="num" style="color:var(--accent)">3×</b> times seen live</span><span><b style="color:var(--gold)">AOTY</b> in Albums of the Year</span><span><b style="color:var(--fest)">Photos</b> has Instagram photos</span></div>
       <div class="idx" id="idx"></div>
     </section>
-  </section>
+  </section></template>
 
   <!-- ============ ARTIST PAGE ============ -->
   <section class="view wrap" id="v-artist">
@@ -543,6 +575,8 @@ li.top .wr p { color: var(--ink); }
 </div>
 
 <script>
+// Pre-rendered pages park the views they don't show in <template>s (tools/prerender.py). Put them back before anything runs.
+document.querySelectorAll('template[data-view]').forEach(t => t.replaceWith(t.content));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const norm = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/^the /, '').replace(/[^a-z0-9]/g, '');
@@ -571,6 +605,11 @@ const plCard = (p, year) => HOSTED ? `<div class="plx"><div class="plh">Favourit
 const canon = a => (BYKEY.get(norm(a)) || {}).name || a; // one name per artist in counts
 const HOSTED = true; // set true by the live build: shows the real Spotify player
 const PLAYLIST_NOW = { year: 2026, id: "0PyaYvtewOYXwGD6dbsnri", title: "2026 Tracks", n: 126 };
+const nowPlayer = () => HOSTED
+  ? `<iframe src="https://open.spotify.com/embed/playlist/${PLAYLIST_NOW.id}?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(PLAYLIST_NOW.title)} on Spotify"></iframe>` : '';
+// Number ones featured on the Albums landing page, newest first (the first one is shown large).
+// "q" is a line lifted word for word from that year's review; the build fails if it stops matching.
+const PICKS = [{"year": 2025, "q": "Takes from the best of the 80s new wave and re-imagines it for Gen Z."}, {"year": 2024, "q": "It's got everything I want in my bands, smart, funny lyrics, catchy melodies and they're doing it all on their own terms."}, {"year": 2023, "q": "Most bands would kill to have one record this good in their whole career, its frankly not fair they can do two this good in a year."}, {"year": 2021, "q": "Prioritise Pleasure does everything the debut did, but on a bigger scale, catchy choruses, hilarious lyrics, brilliant and interesting compositions"}, {"year": 2020, "q": "For a short period in the early 2000′s they were the best band in the world, The New Abnormal proves that they can be again."}];
 const HOME_PHOTOS = [{"key": "hero", "file": "h/hero.jpg", "gig": 48, "title": "The War On Drugs", "date": "2022-01-29", "venue": "", "slug": "a-the-war-on-drugs"}, {"key": "s0", "file": "h/s0.jpg", "gig": 6, "title": "Gorillaz", "date": "2026-09-29", "venue": "Madison Square Garden", "slug": "a-gorillaz"}, {"key": "s1", "file": "h/s1.jpg", "gig": 172, "title": "Getdown Services", "date": "2026-04-16", "venue": "Elsewhere - The Hall", "slug": "a-getdown-services"}, {"key": "s2", "file": "h/s2.jpg", "gig": 422, "title": "Yard Act", "date": "2024-10-12", "venue": "Irving Plaza", "slug": "a-yard-act"}, {"key": "s3", "file": "h/s3.jpg", "gig": 163, "title": "The New Colossus Festival 2025", "date": "2025-03", "venue": "Lower East Side venues", "slug": "a-new-colossus-festival"}, {"key": "s4", "file": "h/s4.jpg", "gig": 107, "title": "Ezra Furman", "date": "2025-10-29", "venue": "Webster Hall", "slug": "a-ezra-furman"}, {"key": "s5", "file": "h/s5.jpg", "gig": 425, "title": "Bodega", "date": "2024-05-18", "venue": "Flemington DIY", "slug": "a-bodega"}, {"key": "s6", "file": "h/s6.jpg", "gig": 441, "title": "Austin City Limits 2018", "date": "2018-10-05", "venue": "Zilker Park", "slug": null}];
 function buildHome() {
   const att = D.gigs.filter(g => g.status === "attended"), gigsOnly = att.filter(g => g.type === "gig"), seenAt = att.filter(g => g.type === "gig" || g.type === "festival");
@@ -589,9 +628,8 @@ function buildHome() {
   document.getElementById('hMostRun').innerHTML = top.slice(1, 4).map(([a, c]) => `${link(a, '')} ${c}`).join(' · ');
   // playlist
   const P = PLAYLIST_NOW, purl = `https://open.spotify.com/playlist/${P.id}`;
-  document.getElementById('hPlay').innerHTML = `<span class="lbl">Playlist · ${P.year}</span><b>${esc(P.title)}</b>` + (HOSTED
-    ? `<iframe src="https://open.spotify.com/embed/playlist/${P.id}?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(P.title)} on Spotify"></iframe>`
-    : `<span>${P.n} songs, added through the year.</span><a class="btn" href="${purl}" target="_blank" rel="noopener">Play on Spotify</a>`);
+  document.getElementById('hPlay').innerHTML = `<span class="lbl">Playlist · ${P.year}</span><b>${esc(P.title)}</b>` + (nowPlayer()
+    || `<span>${P.n} songs, added through the year.</span><a class="btn" href="${purl}" target="_blank" rel="noopener">Play on Spotify</a>`);
   // this year + next up
   const today = new Date().toISOString().slice(0, 10), Y = today.slice(0, 4);
   const short = g => { const d = fmtDate(g); return d.replace(' ' + Y, ''); };
@@ -705,7 +743,7 @@ function buildGigs() {
 }
 
 /* ---------------- Albums ---------------- */
-let showYear;
+let yearPage;
 function buildAlbums() {
   const YEARS = AL.years, COVERS = AL.covers, THUMBS = AL.thumbs;
   const seenCount = a => { const e = BYKEY.get(norm(a)); return e ? e.gigs.filter(id => GBYID.get(id)?.status === "attended").length : 0; };
@@ -717,26 +755,28 @@ function buildAlbums() {
   const artists = new Map(); allAlbums.forEach(a => { if (!artists.has(a.artist)) artists.set(a.artist, []); artists.get(a.artist).push(a.year); });
   const seenArtists = [...artists.keys()].filter(a => seenCount(a) > 0).length;
   document.getElementById('facts').innerHTML = `<span><b class="num">${YEARS.length}</b> years</span><span><b class="num">${allAlbums.length}</b> albums</span><span><b class="num">${artists.size}</b> artists</span><span><b class="num">${seenArtists}</b> of them seen live</span>`;
-  const rail = document.getElementById('rail');
-  rail.innerHTML = YEARS.map(y => `<a href="#albums-${y.year}" id="y${y.year}">${y.year}</a>`).join('');
   const prevYears = (artist, year) => (artists.get(artist) || []).filter(x => x < year);
-  showYear = year => {
-    const y = YEARS.find(x => x.year === year) || YEARS[YEARS.length - 1]; year = y.year;
-    rail.querySelectorAll('a').forEach(b => b.setAttribute('aria-current', b.textContent == year));
-    const sel = document.getElementById('y' + year); if (sel) rail.scrollLeft = sel.offsetLeft - rail.offsetLeft - (rail.clientWidth - sel.offsetWidth) / 2;
-    try { localStorage.setItem('aoty-year', year); } catch (e) {}
+  yearPage = year => {
+    const at = YEARS.findIndex(x => x.year === year), y = YEARS[at], older = YEARS[at - 1], newer = YEARS[at + 1];
     const top = y.albums[0], ranked = y.albums.filter(a => a.rank), extra = y.albums.filter(a => !a.rank);
     
     const row = a => { const p = prevYears(a.artist, year);
       return `<li class="${a.rank === 1 ? 'top' : ''}"><div class="rk">${a.rank ?? '–'}</div><div class="al">
-        <div class="head"><span class="ttl">${esc(a.title)}</span><span class="art">${link(a.artist)}</span>${seenChip(a.artist)}
+        <div class="head"><h3 class="ttl">${esc(a.title)}</h3><span class="art">${link(a.artist)}</span>${seenChip(a.artist)}
         ${p.length ? `<span class="chip quiet">Also ${p.join(', ')}</span>` : ''}</div>
         ${(a.text || []).length ? `<div class="wr">${a.text.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}${a.rank !== 1 ? vidCard(a.video) : ''}</div></li>`; };
     const cv = coversFor(year);
-    document.getElementById('year').innerHTML = `
+    const pn = (o, cls, dir) => o ? `<a class="${cls}" href="#albums-${o.year}"><b>${dir === 'l' ? '← ' : ''}${o.year}${dir === 'r' ? ' →' : ''}</b><span>${esc(o.albums[0].title)}, ${esc(o.albums[0].artist)}</span></a>` : '';
+    document.getElementById('v-year').innerHTML = `
+      <header class="yhead">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#albums">Albums of the Year</a> / <span aria-current="page">${year}</span></nav>
+        <h1>Albums of the Year ${year}</h1>
+        <p class="lede">${esc(yearIntro(y))}</p>
+      </header>
+      <div class="year">
       <div class="lead">
         <div class="cover"><div class="art" style="--n:${cv.length || 1}">${cv.map((c, i) => `<img src="${c}" alt="${esc(top.artist)} album cover${cv.length > 1 ? ' ' + (i + 1) : ''}">`).join('')}</div>
-          <div class="yr">No. 1 · ${year}</div><div class="t">${esc(top.title)}</div><div class="a">${link(top.artist)}</div></div>
+          <div class="yr">No. 1 · ${year}</div><h2 class="t">${esc(top.title)}</h2><div class="a">${link(top.artist)}</div></div>
         ${pull(top) ? `<p class="why">“${esc(pull(top))}”</p>` : ''}
         ${vidCard(top.video)}
         <div class="meta"><span>${ranked.length > 1 ? 'Top ' + ranked.length : 'Album of the year'}</span>${seenChip(top.artist)}</div>
@@ -744,9 +784,19 @@ function buildAlbums() {
         ${y.playlist ? plCard(y.playlist, year) : ''}
       </div>
       <div><ol class="list">${ranked.map(row).join('')}</ol>
-        ${extra.length ? `<div class="more">Also named as favourites that year</div><ol class="list">${extra.map(row).join('')}</ol>` : ''}</div>`;
+        ${extra.length ? `<h2 class="more">Also named as favourites that year</h2><ol class="list">${extra.map(row).join('')}</ol>` : ''}</div>
+      </div>
+      <nav class="pn" aria-label="Previous and next year">${pn(older, '', 'l')}${pn(newer, 'nx', 'r')}</nav>
+      <nav class="rail" id="rail" aria-label="All years">${YEARS.slice().reverse().map(o => `<a href="#albums-${o.year}"${o.year === year ? ' aria-current="page"' : ''}>${o.year}</a>`).join('')}</nav>
+      <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music. Videos from YouTube.</span></footer>`;
   };
-  document.getElementById('ones').innerHTML = YEARS.map(y => { const a = y.albums[0], cv = coversFor(y.year);
+  // landing page: this year's playlist, then the featured number ones
+  const P = PLAYLIST_NOW;
+  document.getElementById('aNow').innerHTML = `<div class="nowt"><span class="eyebrow">Playlist · ${P.year}</span><h2 id="aNowH">${esc(P.title)}</h2><p class="lede">Paddy's favourite songs of ${P.year}, added through the year.</p>${HOSTED ? '' : `<a class="btn2" href="https://open.spotify.com/playlist/${P.id}" target="_blank" rel="noopener">Play on Spotify</a>`}</div>${HOSTED ? `<div>${nowPlayer()}</div>` : ''}`;
+  document.getElementById('picks').innerHTML = PICKS.map(p => { const y = YEARS.find(o => o.year === p.year), a = y.albums[0], cv = coversFor(p.year);
+    return `<article class="pick"><div class="cv" style="--n:${cv.length || 1}">${cv.map(c => `<img src="${c}" width="420" height="420" alt="${esc(a.title)} by ${esc(a.artist)}, album cover">`).join('')}</div>
+      <div class="pt"><span class="yr">No. 1 · ${p.year}</span><h3>${esc(a.title)}</h3><span>${link(a.artist)}</span><blockquote>“${esc(p.q)}”</blockquote><a class="go" href="#albums-${p.year}">Albums of the Year ${p.year} →</a></div></article>`; }).join('');
+  document.getElementById('ones').innerHTML = YEARS.slice().reverse().map(y => { const a = y.albums[0], cv = coversFor(y.year);
     return `<a class="one" href="#albums-${y.year}"><div class="mini" style="--n:${cv.length || 1}">${cv.map(c => `<img src="${c}" alt="" loading="lazy">`).join('')}<span class="num">${y.year}</span></div><div class="cap"><b>${esc(a.title)}</b>${esc(a.artist)}</div></a>`; }).join('');
   const reg = [...artists.entries()].map(([a, ys]) => [a, [...new Set(ys)].sort()]).filter(([, ys]) => ys.length >= 3).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
   document.getElementById('most').innerHTML = reg.map(([a, ys]) => `<div><span>${link(a)} <span class="num" style="color:var(--muted)">×${ys.length}</span></span><span class="yrs">${ys.map(v => "'" + String(v).slice(2)).join(' ')}</span></div>`).join('');
@@ -878,37 +928,65 @@ function fixLinks(root) {
   if (!PATHS) return;
   root.querySelectorAll('a[href^="#"]').forEach(a => { const t = a.getAttribute('href').slice(1); if (isTok(t)) a.setAttribute('href', tokToPath(t)); });
 }
-function setMeta(title, desc, tok) {
+function setMeta(title, desc, tok, m = {}) {
   document.title = title;
   const set = (sel, attr, v) => { let el = document.head.querySelector(sel); if (el) el.setAttribute(attr, v); };
   set('meta[name="description"]', 'content', desc); set('meta[property="og:title"]', 'content', title);
   set('meta[property="og:description"]', 'content', desc); set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', desc);
+  set('meta[property="og:image"]', 'content', SITE + '/' + (m.img || 'og.jpg')); set('meta[name="twitter:image"]', 'content', SITE + '/' + (m.img || 'og.jpg'));
+  set('meta[property="og:image:alt"]', 'content', m.alt || 'The War On Drugs on stage, photographed by Paddy');
+  document.getElementById('ld-page')?.remove();
+  if (PATHS && m.ld) { const el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ld-page'; el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': m.ld }).replace(/</g, '\\u003c'); document.head.append(el); }
   const url = SITE + tokToPath(tok); set('link[rel="canonical"]', 'href', url); set('meta[property="og:url"]', 'content', url);
 }
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// Search titles, descriptions and structured data for the album pages
+const listName = y => { const r = y.albums.filter(a => a.rank).length; return r > 1 ? `Top ${r}` : ''; };
+function yearIntro(y) {
+  const a = y.albums[0], r = y.albums.filter(x => x.rank).length, more = y.albums.slice(1, 3);
+  return (r > 1 ? `Paddy's top ${r} albums of ${y.year}, with ${a.title} by ${a.artist} at number one` + (more.length === 2 ? `, followed by ${more.map(x => x.artist).join(' and ')}.` : '.')
+    : `Paddy's album of ${y.year} is ${a.title} by ${a.artist}, with ${y.albums.length - 1} more favourites from the year.`);
+}
+const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, tok], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + tokToPath(tok) })) });
+const PADDY = { '@type': 'Person', '@id': SITE + '/#paddy', name: 'Paddy Jones', url: SITE + '/' };
+function albumsMeta(tok) {
+  const y = AL.years.find(x => 'albums-' + x.year === tok), first = AL.years[0].year, last = AL.years[AL.years.length - 1].year;
+  if (!y) { const url = SITE + '/albums/', d = `Paddy's albums of the year for every year from ${first} to ${last}: ranked lists, reviews, number ones and Spotify playlists.`;
+    return [`Albums of the Year ${first}–${last}: Every List · Paddy Has Needs`, d, { img: 'og/albums.jpg', alt: `Covers of Paddy's recent number one albums`, ld: [
+      { '@type': 'CollectionPage', '@id': url, url, name: 'Albums of the Year', description: d, inLanguage: 'en', isPartOf: { '@id': SITE + '/#site' }, author: PADDY,
+        mainEntity: { '@type': 'ItemList', numberOfItems: AL.years.length, itemListElement: AL.years.slice().reverse().map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: `Albums of the Year ${o.year}`, url: SITE + `/albums/${o.year}/` })) } },
+      crumbs([['Home', 'home'], ['Albums of the Year', 'albums']])] }]; }
+  const a = y.albums[0], url = SITE + tokToPath(tok), t = listName(y), vids = y.albums.some(x => x.video), revs = y.albums.some(x => (x.text || []).length);
+  const d = `Paddy's best albums of ${y.year}. Number one: ${a.title} by ${a.artist}. ${t ? t + ' ranked' : plural(y.albums.length, 'favourite')}${revs ? ', with reviews' + (vids ? ' and videos' : '') : ''}${y.playlist ? `, plus the ${y.year} Spotify playlist` : ''}.`;
+  const album = x => ({ '@type': 'MusicAlbum', name: x.title, byArtist: { '@type': 'MusicGroup', name: x.artist } });
+  const ranked = y.albums.filter(x => x.rank);
+  return [`Best Albums of ${y.year}${t ? ': ' + t : ''} · Paddy Has Needs`, d, { img: `og/albums-${y.year}.jpg`, alt: `${a.title} by ${a.artist}, album cover`, ld: [
+    { '@type': 'CollectionPage', '@id': url, url, name: `Albums of the Year ${y.year}`, description: d, inLanguage: 'en', image: `${SITE}/og/albums-${y.year}.jpg`, isPartOf: { '@id': SITE + '/#site' }, author: PADDY,
+      mainEntity: { '@type': 'ItemList', name: `Paddy's albums of ${y.year}`, numberOfItems: ranked.length, itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: ranked.map(x => ({ '@type': 'ListItem', position: x.rank, item: album(x) })) } },
+    crumbs([['Home', 'home'], ['Albums of the Year', 'albums'], [String(y.year), tok]])] }];
+}
 function metaFor(view, tok) {
   const att = D.gigs.filter(g => g.status === 'attended');
   if (view === 'gigs') return [`Gig Log · Paddy Has Needs`, `Every gig Paddy has been to since 2007: ${att.length} shows, with the most-seen bands, venues and cities, and photos from the night.`];
-  if (view === 'albums') { const y = AL.years.find(x => 'albums-' + x.year === tok) || AL.years[AL.years.length - 1], a = y.albums[0];
-    return [`Albums of ${y.year} · Paddy Has Needs`, `Paddy's favourite albums of ${y.year}: number one is ${a.title} by ${a.artist}. ${y.albums.length > 1 ? plural(y.albums.length, 'album') + ' ranked with reviews' + (y.albums.some(a => a.video) ? ' and videos' : '') : 'Review' + (a.video ? ' and video' : '')}${y.playlist ? ', plus his ' + y.year + ' Spotify playlist' : ''}.`]; }
+  if (view === 'albums' || view === 'year') return albumsMeta(tok);
   if (view === 'artists') return [`Artists · Paddy Has Needs`, `A to Z of every artist Paddy has seen live or picked in his albums of the year, with gig photos and stats.`];
   if (view === 'artist') { const e = BYSLUG.get(tok), n = e.gigs.filter(id => GBYID.get(id)?.status === 'attended').length, ys = [...new Set(e.albums.map(a => a.year))];
     return [`${e.name} · Paddy Has Needs`, `${e.name}${n ? ': seen live ' + plural(n, 'time') : ''}${ys.length ? (n ? ', ' : ': ') + 'in Paddy\'s albums of the year ' + ys.join(', ') : ''}. Dates, venues and photos from every show.`]; }
   return [`Paddy Has Needs · a living music journal`, `Every gig Paddy has been to since 2007 (${att.length} and counting), photos from the pit, his albums of the year since 2010 and a Spotify playlist for every year.`];
 }
 function route() {
-  const h = curTok();
-  let view = 'home';
+  let h = curTok(), view = 'home';
   if (h === 'gigs') view = 'gigs';
-  else if (h === 'albums' || h.startsWith('albums-')) { view = 'albums'; let y = +h.split('-')[1]; if (!y) { try { y = +localStorage.getItem('aoty-year'); } catch (e) {} } showYear(y); }
+  else if (h.startsWith('albums-') && AL.years.some(y => 'albums-' + y.year === h)) { view = 'year'; yearPage(+h.slice(7)); }
+  else if (h === 'albums' || h.startsWith('albums-')) { view = 'albums'; h = 'albums'; }
   else if (h === 'artists') view = 'artists';
   else if (h.startsWith('a-') && BYSLUG.has(h)) { view = 'artist'; artistPage(BYSLUG.get(h)); }
-  ['home', 'gigs', 'albums', 'artists', 'artist'].forEach(k => document.getElementById('v-' + k).hidden = k !== view);
-  document.querySelectorAll('.nav a.tab').forEach(a => { if (a.dataset.v === view || (view === 'artist' && a.dataset.v === 'artists')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const [title, desc] = metaFor(view, h); setMeta(title, desc, view === 'home' ? 'home' : h);
+  ['home', 'gigs', 'albums', 'year', 'artists', 'artist'].forEach(k => document.getElementById('v-' + k).hidden = k !== view);
+  document.querySelectorAll('.nav a.tab').forEach(a => { if (a.dataset.v === view || (view === 'artist' && a.dataset.v === 'artists') || (view === 'year' && a.dataset.v === 'albums')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const [title, desc, m] = metaFor(view, h); setMeta(title, desc, view === 'home' ? 'home' : h, m);
   fixLinks(document);
-  if (!h.startsWith('albums-') || !route.started) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
   if (route.started) document.getElementById('main').focus({ preventScroll: true });
   route.started = true;
 }
