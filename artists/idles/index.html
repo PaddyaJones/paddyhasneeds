@@ -157,6 +157,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .nav-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .nav .brand { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; text-transform: uppercase; color: var(--navfg); padding: 12px 14px 10px 0; margin-right: 6px; white-space: nowrap; text-decoration: none; }
 .nav a.tab { font-family: var(--font-data); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--navfg); opacity: .7; text-decoration: none; padding: 14px 12px 12px; white-space: nowrap; border-bottom: 3px solid transparent; }
+.ysub { max-width: 1200px; margin: 0 auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--rule); }
+.ysub a { flex: 1 0 auto; display: grid; place-items: center; min-height: 42px; padding: 0 11px; color: var(--muted); font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; text-decoration: none; }
+.ysub a:hover { color: var(--ink); }
+.ysub a:focus-visible { outline-offset: -3px; }
+.ysub a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+html:has(.ysub:not([hidden])) { scroll-padding-top: 108px; }
 .nav a.tab:hover { opacity: 1; }
 .nav a.tab[aria-current="page"] { opacity: 1; border-bottom-color: var(--accent); }
 main { padding-top: 28px; }
@@ -221,13 +227,9 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 6px; border-
 /* ===== Albums ===== */
 .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-data); font-size: .8rem; color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 500; }
-.rail { display: flex; flex-wrap: wrap; gap: 6px; }
-.rail a { flex: 0 0 auto; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; padding: 6px 12px 4px; border: 1px solid var(--rule); background: var(--paper); color: var(--muted); border-radius: 4px; text-decoration: none; }
-.rail a:hover { color: var(--ink); border-color: var(--muted); }
-.rail a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .year { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: start; }
 @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); } }
-.lead { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.lead { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 112px); }
 @media (max-width: 760px) { .lead { position: static; } }
 .cover { display: grid; gap: 6px; }
 .cover .art { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 6px; }
@@ -268,6 +270,8 @@ li.top .wr p { color: var(--ink); }
 .vid:hover .vt b { text-decoration: underline; }
 .vid .vt b { font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 460px) { .vid { grid-template-columns: 120px minmax(0, 1fr); } }
+.intro { display: grid; gap: 10px; font-size: 1.08rem; }
+.intro p:first-child { font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
 .yhead { display: grid; gap: 12px; }
 .now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px 32px; align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 24px; }
 .now .nowt { display: grid; gap: 12px; justify-items: start; }
@@ -390,6 +394,7 @@ li.top .wr p { color: var(--ink); }
     <a class="tab" href="/albums/" data-v="albums"><span class="lg">Albums of the Year</span><span class="sh">Albums</span></a>
     <a class="tab" href="/artists/" data-v="artists" aria-current="page">Artists</a>
   </div>
+  <div class="ysub" id="ysub" role="group" aria-label="Albums of the Year by year" hidden=""></div>
 </nav>
 
 <main class="wrap" id="main" tabindex="-1">
@@ -492,15 +497,17 @@ li.top .wr p { color: var(--ink); }
   <!-- ============ ALBUMS: landing page ============ -->
   <template data-view="v-albums"><section class="view wrap" id="v-albums" hidden="">
     <header style="display:grid;gap:12px">
-      <div class="eyebrow">Paddy Has Needs · annual blog since 2010</div>
       <h1>Albums of the Year</h1>
-      <p class="lede">Every year-end list from the blog, ranked the way Paddy ranks them: by how much each record actually got played. Each year has its own page, with the full list, the reviews and (from 2012) that year's Spotify playlist.</p>
+      <div class="intro">
+        <p>The National have been my number one three times. The year they <a href="/albums/2019/">only came fourth</a>, I thought I was having some kind of mental breakdown.</p>
+        <p>There's a lot of British indie and noisy New York guitar bands in here, and a few I never saw coming: <a href="/albums/2013/">Kanye in 2013</a>, <a href="/albums/2014/">Broken Bells at number two</a>, <a href="/albums/2021/">Weezer doing hair metal</a>. Follow Self Esteem from Slow Club to two number ones, or start with <a href="/albums/2016/">2016</a>, when Car Seat Headrest won it a year after I saw them play to 12 people upstairs at Piano's.</p>
+      </div>
       <div class="facts" id="facts"></div>
     </header>
     <section class="now" id="aNow" aria-labelledby="aNowH"></section>
     <section class="all"><h2>Recent number ones</h2><div class="picks" id="picks"></div></section>
     <section class="all"><h2>Every year</h2><div class="ones" id="ones"></div></section>
-    <section class="all"><h2>Regulars</h2><p class="lede">Artists who made the list in three or more years.</p><div class="most" id="most"></div></section>
+    <section class="all"><h2>Regulars</h2><p class="lede">The ones who keep coming back, with the years they made my list.</p><div class="most" id="most"></div></section>
     <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music.</span></footer>
   </section></template>
 
@@ -824,12 +831,11 @@ function buildAlbums() {
         ${extra.length ? `<h2 class="more">Also named as favourites that year</h2><ol class="list">${extra.map(row).join('')}</ol>` : ''}</div>
       </div>
       <nav class="pn" aria-label="Previous and next year">${pn(older, '', 'l')}${pn(newer, 'nx', 'r')}</nav>
-      <nav class="rail" id="rail" aria-label="All years">${YEARS.slice().reverse().map(o => `<a href="#albums-${o.year}"${o.year === year ? ' aria-current="page"' : ''}>${o.year}</a>`).join('')}</nav>
       <footer><span>Words from the Paddy Has Needs blog. Album artwork via Apple Music. Videos from YouTube.</span></footer>`;
   };
   // landing page: this year's playlist, then the featured number ones
   const P = PLAYLIST_NOW;
-  document.getElementById('aNow').innerHTML = `<div class="nowt"><span class="eyebrow">Playlist · ${P.year}</span><h2 id="aNowH">${esc(P.title)}</h2><p class="lede">Paddy's favourite songs of ${P.year}, added through the year.</p>${HOSTED ? '' : `<a class="btn2" href="https://open.spotify.com/playlist/${P.id}" target="_blank" rel="noopener">Play on Spotify</a>`}</div>${HOSTED ? `<div>${nowPlayer()}</div>` : ''}`;
+  document.getElementById('aNow').innerHTML = `<div class="nowt"><span class="eyebrow">Playlist · ${P.year}</span><h2 id="aNowH">${esc(P.title)}</h2><p class="lede">My favourite songs of ${P.year} so far. Press play while you read.</p>${HOSTED ? '' : `<a class="btn2" href="https://open.spotify.com/playlist/${P.id}" target="_blank" rel="noopener">Play on Spotify</a>`}</div>${HOSTED ? `<div>${nowPlayer()}</div>` : ''}`;
   document.getElementById('picks').innerHTML = PICKS.map(p => { const y = YEARS.find(o => o.year === p.year), a = y.albums[0], cv = coversFor(p.year);
     return `<article class="pick"><div class="cv" style="--n:${cv.length || 1}">${cv.map(c => `<img src="${c}" width="420" height="420" alt="${esc(a.title)} by ${esc(a.artist)}, album cover">`).join('')}</div>
       <div class="pt"><span class="yr">No. 1 · ${p.year}</span><h3>${esc(a.title)}</h3><span>${link(a.artist)}</span><blockquote>“${esc(p.q)}”</blockquote><a class="go" href="#albums-${p.year}">Albums of the Year ${p.year} →</a></div></article>`; }).join('');
@@ -982,14 +988,14 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const listName = y => { const r = y.albums.filter(a => a.rank).length; return r > 1 ? `Top ${r}` : ''; };
 function yearIntro(y) {
   const a = y.albums[0], r = y.albums.filter(x => x.rank).length, more = y.albums.slice(1, 3);
-  return (r > 1 ? `Paddy's top ${r} albums of ${y.year}, with ${a.title} by ${a.artist} at number one` + (more.length === 2 ? `, followed by ${more.map(x => x.artist).join(' and ')}.` : '.')
-    : `Paddy's album of ${y.year} is ${a.title} by ${a.artist}, with ${y.albums.length - 1} more favourites from the year.`);
+  return (r > 1 ? `My top ${r} albums of ${y.year}, with ${a.title} by ${a.artist} at number one` + (more.length === 2 ? `, followed by ${more.map(x => x.artist).join(' and ')}.` : '.')
+    : `My album of ${y.year} is ${a.title} by ${a.artist}, with ${y.albums.length - 1} more favourites from the year.`);
 }
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, tok], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + tokToPath(tok) })) });
 const PADDY = { '@type': 'Person', '@id': SITE + '/#paddy', name: 'Paddy Jones', url: SITE + '/' };
 function albumsMeta(tok) {
   const y = AL.years.find(x => 'albums-' + x.year === tok), first = AL.years[0].year, last = AL.years[AL.years.length - 1].year;
-  if (!y) { const url = SITE + '/albums/', d = `Paddy's albums of the year for every year from ${first} to ${last}: ranked lists, reviews, number ones and Spotify playlists.`;
+  if (!y) { const url = SITE + '/albums/', d = `${AL.years.length} years of favourite albums, ranked and reviewed by a gig-goer. The National, Self Esteem, IDLES, Sports Team and more, with playlists to go with them.`;
     return [`Albums of the Year ${first}–${last}: Every List · Paddy Has Needs`, d, { img: 'og/albums.jpg', alt: `Covers of Paddy's recent number one albums`, ld: [
       { '@type': 'CollectionPage', '@id': url, url, name: 'Albums of the Year', description: d, inLanguage: 'en', isPartOf: { '@id': SITE + '/#site' }, author: PADDY,
         mainEntity: { '@type': 'ItemList', numberOfItems: AL.years.length, itemListElement: AL.years.slice().reverse().map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: `Albums of the Year ${o.year}`, url: SITE + `/albums/${o.year}/` })) } },
@@ -1012,6 +1018,13 @@ function metaFor(view, tok) {
     return [`${e.name} · Paddy Has Needs`, `${e.name}${n ? ': seen live ' + plural(n, 'time') : ''}${ys.length ? (n ? ', ' : ': ') + 'in Paddy\'s albums of the year ' + ys.join(', ') : ''}. Dates, venues and photos from every show.`]; }
   return [`Paddy Has Needs · a living music journal`, `Every gig Paddy has been to since 2007 (${att.length} and counting), photos from the pit, his albums of the year since 2010 and a Spotify playlist for every year.`];
 }
+// Second nav row on the album pages: jump straight to any year
+function yearBar(tok) {
+  const el = document.getElementById('ysub'); el.hidden = !tok;
+  if (!tok) { el.innerHTML = ''; return; }
+  if (!el.childElementCount || !route.started) el.innerHTML = `<a href="#albums" data-t="albums">All</a>` + AL.years.slice().reverse().map(y => `<a href="#albums-${y.year}" data-t="albums-${y.year}">${y.year}</a>`).join('');
+  el.querySelectorAll('a').forEach(a => { if (a.dataset.t === tok) { a.setAttribute('aria-current', 'page'); el.scrollLeft = a.offsetLeft - el.offsetLeft - (el.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute('aria-current'); });
+}
 function route() {
   let h = curTok(), view = 'home';
   if (h === 'gigs') view = 'gigs';
@@ -1020,6 +1033,7 @@ function route() {
   else if (h === 'artists') view = 'artists';
   else if (h.startsWith('a-') && BYSLUG.has(h)) { view = 'artist'; artistPage(BYSLUG.get(h)); }
   ['home', 'gigs', 'albums', 'year', 'artists', 'artist'].forEach(k => document.getElementById('v-' + k).hidden = k !== view);
+  yearBar(view === 'albums' || view === 'year' ? h : '');
   document.querySelectorAll('.nav a.tab').forEach(a => { if (a.dataset.v === view || (view === 'artist' && a.dataset.v === 'artists') || (view === 'year' && a.dataset.v === 'albums')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const [title, desc, m] = metaFor(view, h); setMeta(title, desc, view === 'home' ? 'home' : h, m);
   fixLinks(document);
